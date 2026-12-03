@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXRISE | Gomitas Pre-Entreno de Cafeína y Creatina</title>
+    <!-- Fuente moderna estilo deportivo y limpio -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f0f11;
+            --bg-light: #ffffff;
+            --bg-soft: #fff5f7;
+            --primary-pink: #e62e5c; /* Tono fresa / rosa vibrante */
+            --primary-pink-dark: #b81d44;
+            --accent-neon: #76ff03; /* Verde neón de tu logo */
+            --text-dark: #18181b;
+            --text-gray: #52525b;
+            --text-light: #f4f4f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* BARRA SUPERIOR DE ANUNCIO */
+        .top-bar {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .top-bar span {
+            color: var(--primary-pink);
+            font-weight: 800;
+        }
+
+        /* NAVEGACIÓN */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #f1f1f1;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            font-style: italic;
+            color: var(--bg-dark);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+        .logo span {
+            color: var(--primary-pink);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--primary-pink);
+        }
+
+        .btn-nav {
+            background-color: var(--primary-pink);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: background 0.3s;
+        }
+        .btn-nav:hover {
+            background-color: var(--primary-pink-dark);
+        }
+
+        /* SECCIÓN PRINCIPAL (HERO) */
+        .hero {
+            background: linear-gradient(135deg, #141416 0%, #2a0d16 100%);
+            color: white;
+            padding: 70px 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge-flavor {
+            display: inline-block;
+            background-color: rgba(230, 46, 92, 0.2);
+            border: 1px solid var(--primary-pink);
+            color: #ff7597;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero h1 span {
+            color: var(--primary-pink);
+        }
+
+        .hero p {
+            color: #d4d4d8;
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-pink);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1rem;
+            transition: transform 0.2s, background 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-pink-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ESPACIOS EN BLANCO PARA TUS IMÁGENES */
+        .placeholder-img {
+            background-color: #ffffff;
+            border: 2px dashed #cccccc;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #888888;
+            padding: 20px;
+            width: 100%;
+            min-height: 380px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .placeholder-img strong {
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .placeholder-img span {
+            font-size: 0.85rem;
+        }
+
+        /* BENEFICIOS RÁPIDOS */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 50px 5%;
+            background-color: var(--bg-soft);
+            text-align: center;
+        }
+        .benefit-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(230, 46, 92, 0.06);
+        }
+        .benefit-card h3 {
+            color: var(--primary-pink);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .benefit-card p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        /* SECCIÓN DE PRODUCTO Y PRECIO */
+        .product-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .gallery-thumbs .placeholder-img {
+            min-height: 100px;
+            border-radius: 12px;
+            box-shadow: none;
+            font-size: 0.75rem;
+        }
+
+        .product-details h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .flavor-tag {
+            display: inline-block;
+            background-color: #ffe4eb;
+            color: var(--primary-pink-dark);
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+
+        .price-box {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: var(--bg-soft);
+            border-left: 5px solid var(--primary-pink);
+            border-radius: 10px;
+        }
+        .price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+        }
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .specs-list {
+            list-style: none;
+            margin: 20px 0 30px 0;
+        }
+        .specs-list li {
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .specs-list li::before {
+            content: "✔";
+            color: var(--primary-pink);
+            font-weight: 900;
+        }
+
+        /* SECCIÓN DE CONTACTO Y LOCALIZACIÓN */
+        .contact-location {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 70px 5%;
+        }
+
+        .info-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-card {
+            background-color: #1c1c20;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #2e2e34;
+        }
+        .info-card h3 {
+            color: var(--primary-pink);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+        .info-card p {
+            color: #d4d4d8;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        .contact-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: white;
+            display: block;
+            margin: 15px 0;
+            text-decoration: none;
+        }
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: #25D366;
+            color: #000;
+            font-weight: 800;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .map-placeholder {
+            background-color: #ffffff;
+            color: #555;
+            border-radius: 12px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: #09090b;
+            color: #71717a;
+            text-align: center;
+            padding: 25px 5%;
+            font-size: 0.85rem;
+        }
+
+        /* RESPONSIVE PARA CELULARES */
+        @media (max-width: 768px) {
+            .hero, .product-grid, .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra superior -->
+    <div class="top-bar">
+        🍓 ÚNICO SABOR DISPONIBLE: <span>FRESA</span> • ENVÍOS SOLO A CALÍ
+    </div>
+
+    <!-- Encabezado / Menú -->
+    <header>
+        <a href="#" class="logo">MAX<span>RISE</span></a>
+        <nav>
+            <ul>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#producto">Producto y Precio</a></li>
+                <li><a href="#contacto">Contacto y Ubicación</a></li>
+            </ul>
+        </nav>
+        <a href="#producto" class="btn-nav">Comprar Ahora</a>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+        <div>
+            <span class="badge-flavor">🍓 Edición Sabor Fresa</span>
+            <h1>Energía explosiva en cada <span>gomita</span></h1>
+            <p>Potencia tus entrenamientos con la combinación exacta de <strong>Cafeína + Creatina</strong>. Sin preparar batidos, práctico y con un delicioso sabor a fresa.</p>
+            <div class="hero-buttons">
+                <a href="#producto" class="btn-primary">Ver Precio y Pedir</a>
+            </div>
+        </div>
+
+        <!-- ESPACIO EN BLANCO 1: FOTO PRINCIPAL DEL EMPAQUE -->
+        <div>
+            <img src="empaque1.jpg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Beneficios clave (de tu bio de Instagram) -->
+    <section id="beneficios" class="benefits">
+        <div class="benefit-card">
+            <h3>⚡ Energía Inmediata</h3>
+            <p>Con cafeína activa para mantener el enfoque y la intensidad desde el primer minuto.</p>
+        </div>
+        <div class="benefit-card">
+            <h3>💪 Fuerza con Creatina</h3>
+            <p>1g de creatina por gomita para apoyar tu rendimiento físico y recuperación muscular.</p>
+        </div>
+        <div class="benefit-card">
+            <h3>🎒 Total Practicidad</h3>
+            <p>Llévalas en tu maleta del gym. Cero agua, cero mezclas, listas para consumir.</p>
+        </div>
+    </section>
+
+    <!-- Sección de Producto, Galería y Precio -->
+    <section id="producto" class="product-section">
+        <div class="section-title">
+            <h2>Nuestro Producto</h2>
+            <p>Fórmula diseñada para llevar tu entrenamiento al siguiente nivel</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- Columna de Imágenes en Blanco -->
+            <div>
+                <img src="gomita.jpg">
+                </div>
+                <div class="gallery-thumbs">
+                    <img src="deporte.jpg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna de Información y Precio -->
+            <div class="product-details">
+                <span class="flavor-tag">🍓 Sabor Exclusivo: Fresa</span>
+                <h3>MAXRISE Pre-Workout Gummies (30 Gomitas)</h3>
+                <p style="color: var(--text-gray);">Suplemento deportivo en gomitas masticables con creatina y cafeína. Ideal para consumir antes de entrenar</p>
+
+                <!-- SECCIÓN DE PRECIO -->
+                <div class="price-box">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary-pink); text-transform: uppercase;">Precio</span>
+                    <div class="price">$39.990 <small>COP / Bolsa x 30 gomitas</small></div>
+                </div>
+
+                <ul class="specs-list">
+                    <li>1g de Creatina por gomita</li>
+                    <li>Cafeína para energía y concentración</li>
+                    <li>Contenido neto: 30 gomitas sabor fresa</li>
+                    <li>Fácil digestión y transporte</li>
+                </ul>
+
+                <!-- Cambia el número 573000000000 por tu WhatsApp real -->
+                <a href="https://wa.me/573163454161?text=Hola%20Maxrise,%20quiero%20hacer%20un%20pedido%20de%20gomitas" target="_blank" class="btn-primary" style="width: 100%; text-align: center;">
+                    Pedir por WhatsApp Ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto y Localización -->
+    <section id="contacto" class="contact-location">
+        <div class="info-grid">
+            <!-- Número de Contacto -->
+            <div class="info-card">
+                <h3>📞 Número de Contacto</h3>
+                <p>¿Tienes dudas sobre cómo tomarlas o quieres hacer tu pedido contra entrega? Escríbenos o llámanos directamente:</p>
+                <!-- Edita aquí tu número -->
+                <a href="tel:+573000000000" class="contact-number">+57 316 3454161</a>
+                <p><strong>Instagram oficial:</strong> @max_rise_gomitas</p>
+                <a href="https://wa.me/573000000000" target="_blank" class="btn-whatsapp">Escribir al WhatsApp</a>
+            </div>
+
+            <!-- Localización -->
+            <div class="info-card">
+                <h3>📍 Localización</h3>
+                <p>Encuéntranos y realiza tus pedidos locales</p>
+                <!-- Edita aquí tu ciudad y dirección -->
+                <p><strong>Ciudad:</strong> Cali, Valle del Cauca, Colombia</p>              
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>MAXRISE Pre-Workout Gummies. Eleva tu nivel</p>
+    </footer>
+
+</body>
+</html>
